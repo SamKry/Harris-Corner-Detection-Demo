@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harris Corner Detection Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Harris Corner Detection Demo</h1>
+        
+        <div class="controls">
+            <h3>Draw Shapes:</h3>
+            <button id="addRect">Add Rectangle</button>
+            <button id="addSquare">Add Square</button>
+            <button id="addL">Add L-Shape</button>
+            <button id="clear">Clear Canvas</button>
+            <div class="file-input-wrapper">
+                <label for="imageUpload" class="file-label">Import Image</label>
+                <input type="file" id="imageUpload" accept="image/*">
+            </div>
+            <button id="detect">Detect Corners</button>
+        </div>
+
+        <div class="parameters">
+            <h3>Parameters:</h3>
+            <label>
+                Window Size: <input type="range" id="windowSize" min="3" max="9" step="2" value="5">
+                <span id="windowSizeValue">5</span>
+            </label>
+            <label>
+                k (sensitivity): <input type="range" id="kValue" min="0.01" max="0.1" step="0.01" value="0.04">
+                <span id="kValueDisplay">0.04</span>
+            </label>
+            <label>
+                Threshold: <input type="range" id="threshold" min="0" max="100" step="1" value="50">
+                <span id="thresholdValue">50</span>
+            </label>
+        </div>
+
+        <div class="visualization">
+            <div class="canvas-section">
+                <h3>1. Original Image</h3>
+                <canvas id="originalCanvas" width="400" height="400"></canvas>
+            </div>
+
+            <div class="canvas-section">
+                <h3>2. Sobel X Gradient (Ix)</h3>
+                <canvas id="sobelXCanvas" width="400" height="400"></canvas>
+            </div>
+
+            <div class="canvas-section">
+                <h3>3. Sobel Y Gradient (Iy)</h3>
+                <canvas id="sobelYCanvas" width="400" height="400"></canvas>
+            </div>
+
+            <div class="canvas-section">
+                <h3>4. Gradient Distribution (Ix vs Iy)</h3>
+                <canvas id="scatterCanvas" width="400" height="400"></canvas>
+            </div>
+
+            <div class="canvas-section">
+                <h3>5. Structure Tensor Ellipse</h3>
+                <canvas id="ellipseCanvas" width="400" height="400"></canvas>
+                <div class="info">
+                    <p id="eigenInfo"></p>
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <h3>6. Harris Response</h3>
+                <canvas id="harrisCanvas" width="400" height="400"></canvas>
+            </div>
+
+            <div class="canvas-section">
+                <h3>7. Detected Corners</h3>
+                <canvas id="resultCanvas" width="400" height="400"></canvas>
+                <div class="info">
+                    <p id="cornerInfo"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
