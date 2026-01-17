@@ -51,6 +51,11 @@ h3 {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
+#detect {
+    display: block;
+    margin-top: 15px;
+}
+
 .controls button:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
@@ -66,7 +71,7 @@ h3 {
 }
 
 .file-label {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
     color: white;
     padding: 12px 24px;
     border-radius: 5px;
@@ -78,7 +83,7 @@ h3 {
 
 .file-label:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
 }
 
 .file-label:active {
